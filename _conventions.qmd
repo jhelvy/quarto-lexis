@@ -232,8 +232,10 @@ Drop any line you don't need and restyle the rest — it's just markdown.
 ### Footers
 
 Set `footer: "..."` in the YAML header for the repeated link bar, which is
-styled as the lexis black bar. Use `::: {.footer-large}` for the block footer
-on title and closing slides.
+styled as the lexis black bar. For a one-off bar on a single slide (e.g., a
+data source), put `<div class="footer-small"><span>...</span></div>` inside
+that slide and it sits on the slide's bottom edge. Use `::: {.footer-large}`
+for the block footer on title and closing slides.
 
 ### Code line highlighting
 

@@ -1319,7 +1319,10 @@ body.reveal-viewport {
 // IMPORTANT: stay `position: fixed` (reveal's own default for `.footer`), not
 // `absolute` — fixed correctly anchors to the real browser viewport (verified
 // empirically: neither `.reveal` nor any of its ancestors carry a transform/
-// perspective/filter, so nothing hijacks the containing block here).
+// perspective/filter, so nothing hijacks the containing block here). That
+// holds for the deck-level `.footer`, which sits outside `.slides`; a
+// `.footer-small` written inside a slide is NOT so lucky — see the override
+// right after this block.
 //
 // IMPORTANT: the selector needs the repeated `.reveal.reveal` specificity
 // bump. Quarto's own bundled `plugin/quarto-support/footer.css` ships its
@@ -1361,6 +1364,24 @@ body.reveal-viewport {
     color: $color-white;
   }
   a { color: $color-white; text-decoration: none; }
+}
+
+// A `.footer-small` written INSIDE a slide (rather than the deck-level
+// `footer:`) is a descendant of `section`, and reveal gives each slide section
+// `perspective: 600px`. That makes the section the containing block for the
+// `position: fixed` bar above, so it anchored to the bottom of the (content-
+// height, vertically centered) section and floated mid-slide. Drop the
+// perspective on just the slides that carry one, so the nearest containing
+// block is `.slides`, the stage. Scoped with `:has()` because reveal's 3D
+// transitions (`convex`, `concave`) need the perspective everywhere else. In
+// stage coordinates the bar is simply the slide's bottom edge, and it scales
+// with the slide, so the chrome-px compensation above is undone.
+.reveal .slides section:has(> div.footer-small) { perspective: none; }
+.reveal.reveal .slides div.footer-small {
+  bottom: 0; left: 0; right: 0;
+  height: 20px; line-height: 20px;
+  font-size: 13.33px; // 10pt on the stage
+  p, span { padding-left: 15px; }
 }
 
 // reveal's slide number is positioned against the full window (right/bottom

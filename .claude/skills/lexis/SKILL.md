@@ -435,8 +435,10 @@ Drop any line you don't need; restyle the rest — it's just markdown.
 
 ## Footers
 
-Set `footer: "..."` in the YAML header for the repeated black link bar. Use
-`::: {.footer-large}` for the block footer on title/closing slides.
+Set `footer: "..."` in the YAML header for the repeated black link bar. For a
+one-off bar on a single slide, put `<div class="footer-small"><span>...</span></div>`
+inside that slide; it pins to the slide's bottom edge. Use `::: {.footer-large}`
+for the block footer on title/closing slides.
 
 ## Code line highlighting
 
